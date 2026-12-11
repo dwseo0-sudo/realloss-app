@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:cunning_document_scanner/cunning_document_scanner.dart';
 import '../core/platform_features.dart';
 import '../state/account_provider.dart';
 import '../core/app_theme.dart';
@@ -44,6 +45,27 @@ class _DocumentUploadScreenState extends ConsumerState<DocumentUploadScreen> {
   /// 모바일 카메라: 직접 만든 서류 촬영 화면(테두리 인식, 초점 확인 자동 촬영, 반듯하게 펴기)으로 찍고 결과를 그대로 담는다.
   /// 카메라를 열지 못하면(권한 거부 등) false 를 돌려 기존 카메라 앱 방식으로 대체한다.
   Future<bool> _captureWithDocCamera(ClaimDocumentType type) async {
+    // iPhone: Apple 시스템 문서 스캐너(VisionKit). 모서리 자동 인식 · 자동 촬영 · 원근 보정 · 여러 장 스캔을 지원한다.
+    // 직접 만든 화면은 바닥 반사광/그림자를 종이로 잘못 잡는 경우가 있어 iOS에서는 쓰지 않는다.
+    if (Platform.isIOS) {
+      try {
+        final pages = await CunningDocumentScanner.getPictures(
+          iosScannerOptions: IosScannerOptions(
+            imageFormat: IosImageFormat.jpg,
+            jpgCompressionQuality: 0.92,
+          ),
+        );
+        _cameraReturnedAt = DateTime.now();
+        if (!mounted) return true;
+        for (final p in pages ?? const <String>[]) {
+          _addDocument(type, p);
+        }
+        return true; // 취소(null)도 '처리됨'으로 본다
+      } catch (_) {
+        // 카메라 권한 거부 등: 아래 기존 방식(카메라 앱)으로 대체
+        return false;
+      }
+    }
     final res = await DocCameraScreen.open(context);
     _cameraReturnedAt = DateTime.now(); // 촬영 버튼을 연타하면 닫힌 뒤 아래쪽 '청구서 제출'이 눌리는 것을 막는 데 쓴다
     if (res.failed) return false;

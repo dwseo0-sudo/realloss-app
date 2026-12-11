@@ -81,8 +81,11 @@ class AppAccountRepository {
   Future<void> withdraw(String pin) async =>
       _send('POST', '/account/withdraw', body: {'pin': pin});
 
+  /// 서버가 플랫폼별 광고 단위를 구분하므로 광고 관련 호출에는 내 플랫폼(ANDROID / IOS)을 같이 보낸다.
+  static String get _adPlatform => !kIsWeb && Platform.isIOS ? 'IOS' : 'ANDROID';
+
   Future<Map<String, dynamic>> me() async =>
-      Map<String, dynamic>.from(await _send('GET', '/me'));
+      Map<String, dynamic>.from(await _send('GET', '/me?platform=$_adPlatform'));
 
   Future<List<Map<String, dynamic>>> history() async {
     final list = await _send('GET', '/points/history?limit=100') as List;
@@ -91,9 +94,9 @@ class AppAccountRepository {
 
   /// 광고를 보기 전에 서버에 세션을 만든다. {sessionId, userId}
   Future<Map<String, dynamic>> createAdSession() async =>
-      Map<String, dynamic>.from(await _send('POST', '/ads/session'));
+      Map<String, dynamic>.from(await _send('POST', '/ads/session?platform=$_adPlatform'));
 
   /// 광고 보상(서버 측 검증)이 도착했는지 확인한다. {status, granted, balance, ...}
   Future<Map<String, dynamic>> adSessionStatus(String sessionId) async =>
-      Map<String, dynamic>.from(await _send('GET', '/ads/session/$sessionId'));
+      Map<String, dynamic>.from(await _send('GET', '/ads/session/$sessionId?platform=$_adPlatform'));
 }

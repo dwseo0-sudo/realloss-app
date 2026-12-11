@@ -1,5 +1,6 @@
 import 'dart:async';
-import 'package:flutter/foundation.dart' show kDebugMode;
+import 'dart:io' show Platform;
+import 'package:flutter/foundation.dart' show kDebugMode, kIsWeb;
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../repositories/design_repository.dart' show DesignApiException;
 import 'platform_features.dart';
@@ -15,8 +16,9 @@ import 'platform_features.dart';
 class AdService {
   AdService._();
 
-  /// Google 공식 테스트 보상형 광고 단위 ID.
-  static const String testRewardedUnitId = 'ca-app-pub-3940256099942544/5224354917';
+  /// Google 공식 테스트 보상형 광고 단위 ID(Android / iOS 가 서로 다르다).
+  static String get testRewardedUnitId =>
+      !kIsWeb && Platform.isIOS ? 'ca-app-pub-3940256099942544/1712485313' : 'ca-app-pub-3940256099942544/5224354917';
 
   static bool _initialized = false;
 

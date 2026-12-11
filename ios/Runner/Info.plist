@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-3940256099942544~1458002511</string>
+	<string>ca-app-pub-2423359937806270~2483553796</string>
 	<key>NSCameraUsageDescription</key>
 	<string>보험금 청구 서류(진료비 영수증, 진단서 등)를 촬영하기 위해 카메라를 사용합니다.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
@@ -14,6 +14,17 @@
 	<array>
 		<string>https</string>
 		<string>tel</string>
+		<string>kakaokompassauth</string>
+		<string>kakaolink</string>
+	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>kakaoaa5026d7c566cd72394c81b5011b3931</string>
+			</array>
+		</dict>
 	</array>
 	<key>SKAdNetworkItems</key>
 	<array>

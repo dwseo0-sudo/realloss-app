@@ -14,7 +14,8 @@ dependencies:
   http: ^1.2.1
   image_picker: ^1.1.2
   image: ^4.8.0
-  camera: ^0.12.1 # 서류 촬영 화면(실시간 테두리 인식/초점 확인)
+  camera: ^0.12.1 # 서류 촬영 화면(실시간 테두리 인식/초점 확인) - Android
+  cunning_document_scanner: ^3.0.4 # iPhone 서류 스캔(Apple VisionKit 시스템 스캐너)
   intl: ^0.20.2
   cupertino_icons: ^1.0.6
   shared_preferences: ^2.3.2
