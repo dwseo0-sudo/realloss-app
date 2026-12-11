@@ -10,9 +10,12 @@ workflows:
       flutter: stable
       xcode: latest
       cocoapods: default
+      # Settings > Code signing identities 에 업로드한 파일의 Reference name 과 같아야 합니다.
       ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.halona.reallossclaim
+        provisioning_profiles:
+          - realloss-appstore
+        certificates:
+          - realloss-appstore
     scripts:
       - name: Get packages
         script: flutter pub get
