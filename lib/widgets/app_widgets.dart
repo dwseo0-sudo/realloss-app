@@ -53,7 +53,15 @@ class StepScaffold extends StatelessWidget {
               : StepProgressBar(step: step!, caption: stepCaption),
         ),
         body: body,
-        bottomNavigationBar: bottom,
+        // 키보드가 올라오면 하단 버튼(다음 등)이 키보드에 가려지므로 키보드 높이만큼 위로 올린다.
+        // (Scaffold는 bottomNavigationBar를 키보드 위로 올려주지 않는다. 특히 iOS에서 가려짐)
+        bottomNavigationBar: bottom == null
+            ? null
+            : Padding(
+                padding: EdgeInsets.only(
+                    bottom: MediaQuery.viewInsetsOf(context).bottom),
+                child: bottom,
+              ),
       );
     }
 
