@@ -1,0 +1,85 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- release 빌드는 android/app/src/debug/AndroidManifest.xml을 쓰지 않으므로,
+         실제 서버 통신을 위한 INTERNET 권한을 여기(메인 매니페스트)에도 명시해야 한다.
+         이게 없으면 release apk/aab에서는 모든 네트워크 요청이 조용히 실패한다
+         (디버그 빌드는 debug 매니페스트의 권한 덕분에 문제없이 되어 못 알아채기 쉽다). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- 서류 촬영 화면(camera 패키지). 카메라가 없는 기기도 설치는 되도록 required=false. -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <application
+        android:label="실손청구시스템"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- 카카오 로그인: 로그인 후 앱으로 돌아오는 주소(scheme 은 kakao + 네이티브 앱 키). -->
+        <activity
+            android:name="com.kakao.sdk.flutter.AuthCodeCustomTabsActivity"
+            android:exported="true">
+            <intent-filter android:label="flutter_web_auth">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="kakaoaa5026d7c566cd72394c81b5011b3931" android:host="oauth" />
+            </intent-filter>
+        </activity>
+        <!-- 네이버 로그인(서버 방식): 로그인을 마치면 서버가 halonaclaim://naver?ticket=... 로 앱에 돌려보낸다. scheme 은 서버(NaverOAuthService.APP_RETURN)와 같아야 한다. -->
+        <activity
+            android:name="com.linusu.flutter_web_auth_2.CallbackActivity"
+            android:exported="true"
+            android:taskAffinity="">
+            <intent-filter android:label="flutter_web_auth_2">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="halonaclaim" />
+            </intent-filter>
+        </activity>
+        <!-- AdMob 앱 ID. 실제 앱 ID 이다(AdMob 에 게시 전 앱으로 등록). 광고 단위는 AdMob 승인 전까지 포털에 Google 테스트 단위만 등록해 쓴다.
+             (앱 ID 는 앱 안에 들어가므로 포털에서 바꿀 수 없다. 광고 단위 ID 는 포털에서 바꾼다.) -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-2423359937806270~3596135546"/>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <package android:name="com.kakao.talk" />
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>
