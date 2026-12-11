@@ -51,9 +51,10 @@ class AppAccountRepository {
 
   /// 카카오/네이버 로그인([provider]: 'kakao' / 'naver', 제공자가 인증한 휴대폰 번호 사용). 가입된 번호면 로그인 결과(+token),
   /// 처음이면 {needPin:true, phone, token(휴대폰 인증 토큰)}. 전화번호 동의가 없으면 DesignApiException(status 412).
-  Future<Map<String, dynamic>> socialLogin(String provider, String accessToken) async =>
+  /// [resetPin] 이 true 면 '간편인증번호를 잊었어요'용: 로그인하지 않고 {needPin:true, phone, token(본인 확인 토큰)}만 받는다.
+  Future<Map<String, dynamic>> socialLogin(String provider, String accessToken, {bool resetPin = false}) async =>
       Map<String, dynamic>.from(await _send('POST', '/account/$provider/login',
-          token: '', body: {'accessToken': accessToken}));
+          token: '', body: {'accessToken': accessToken, if (resetPin) 'resetPin': true}));
 
   /// 네이버 로그인(서버 방식) 시작: 브라우저로 열 네이버 로그인 주소를 받는다.
   Future<String> naverStart(String codeChallenge, {bool reprompt = false}) async {
@@ -63,9 +64,9 @@ class AppAccountRepository {
   }
 
   /// 로그인을 마치고 돌아온 ticket 으로 로그인 결과를 받는다(카카오 로그인과 같은 응답 형태).
-  Future<Map<String, dynamic>> naverRedeem(String ticket, String codeVerifier) async =>
+  Future<Map<String, dynamic>> naverRedeem(String ticket, String codeVerifier, {bool resetPin = false}) async =>
       Map<String, dynamic>.from(await _send('POST', '/oauth/naver/redeem',
-          token: '', body: {'ticket': ticket, 'codeVerifier': codeVerifier}));
+          token: '', body: {'ticket': ticket, 'codeVerifier': codeVerifier, if (resetPin) 'resetPin': true}));
 
   Future<void> resetPin(
           {required String otpToken, required String phone, required String pin}) async =>

@@ -270,6 +270,42 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                   const SizedBox(height: 16),
                 ],
               ],
+              // 간편인증번호 재설정: 카카오/네이버로 본인 확인(문자 인증 대신). 로그인하지 않고 새 간편인증번호 설정으로 이어진다.
+              if (!_isSignup && _socialVisible()) ...[
+                const Text('간편 로그인으로 본인 확인', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+                const SizedBox(height: 10),
+                SocialLoginButtons(
+                  showDivider: false,
+                  resetPin: true,
+                  onNeedPin: (phone, token) {
+                    if (!mounted) return;
+                    setState(() {
+                      _phone.text = phone.length == 11 ? '${phone.substring(0, 3)}-${phone.substring(3, 7)}-${phone.substring(7)}' : phone;
+                      _otpToken = token;
+                      _stage = _Stage.pin;
+                      _error = null;
+                    });
+                  },
+                  // 재설정 모드에서는 서버가 항상 needPin(본인 확인 토큰)만 돌려준다. 아래 둘은 오지 않지만 안전하게 막아 둔다.
+                  onLoggedIn: () {},
+                  onPinRequired: (_) {},
+                  onError: (m) {
+                    if (mounted) setState(() => _error = m);
+                  },
+                ),
+                const SizedBox(height: 18),
+                const Row(
+                  children: [
+                    Expanded(child: Divider()),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 12),
+                      child: Text('또는 휴대폰 번호 인증', style: TextStyle(fontSize: 12, color: AppColors.muted)),
+                    ),
+                    Expanded(child: Divider()),
+                  ],
+                ),
+                const SizedBox(height: 16),
+              ],
               // 3) 휴대폰 번호 인증
               LabeledField(
                 label: '휴대폰 번호',

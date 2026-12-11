@@ -19,8 +19,10 @@ class SocialLoginButtons extends ConsumerStatefulWidget {
   final bool Function()? canStart;
   /// 버튼 위에 '또는 간편 로그인' 구분선을 그릴지(화면이 자체 제목을 두면 false).
   final bool showDivider;
+  /// '간편인증번호를 잊었어요' 화면용. true 면 로그인하지 않고, 제공자가 인증한 번호로 [onNeedPin](번호, 본인 확인 토큰)만 호출한다.
+  final bool resetPin;
   const SocialLoginButtons(
-      {super.key, this.showDivider = true, required this.onLoggedIn, required this.onNeedPin, required this.onPinRequired, this.onError, this.canStart});
+      {super.key, this.showDivider = true, this.resetPin = false, required this.onLoggedIn, required this.onNeedPin, required this.onPinRequired, this.onError, this.canStart});
 
   @override
   ConsumerState<SocialLoginButtons> createState() => _SocialLoginButtonsState();
@@ -46,23 +48,25 @@ class _SocialLoginButtonsState extends ConsumerState<SocialLoginButtons> {
       SocialResult result;
       if (provider == 'kakao') {
         var token = await KakaoLogin.login();
+        final reset = widget.resetPin;
         try {
-          result = await notifier.socialLogin(provider, token, onDaily: onDaily);
+          result = await notifier.socialLogin(provider, token, onDaily: onDaily, resetPin: reset);
         } on DesignApiException catch (e) {
           if (e.status != 412) rethrow;
           // 전화번호 제공 동의가 없음: 추가 동의를 받고 한 번 더 시도한다.
           token = await KakaoLogin.requestPhoneConsent();
-          result = await notifier.socialLogin(provider, token, onDaily: onDaily);
+          result = await notifier.socialLogin(provider, token, onDaily: onDaily, resetPin: reset);
         }
       } else {
         final repo = ref.read(appAccountRepositoryProvider);
+        final reset = widget.resetPin;
         try {
           final c = await NaverLogin.authenticate(repo);
-          result = await notifier.naverLogin(ticket: c.ticket, verifier: c.verifier, onDaily: onDaily);
+          result = await notifier.naverLogin(ticket: c.ticket, verifier: c.verifier, onDaily: onDaily, resetPin: reset);
         } on NaverConsentNeeded {
           // 전화번호 제공 동의가 없음: 동의 화면을 다시 띄워 한 번 더 시도한다.
           final c = await NaverLogin.authenticate(repo, reprompt: true);
-          result = await notifier.naverLogin(ticket: c.ticket, verifier: c.verifier, onDaily: onDaily);
+          result = await notifier.naverLogin(ticket: c.ticket, verifier: c.verifier, onDaily: onDaily, resetPin: reset);
         }
       }
       // 이 버튼 위젯이 그사이 화면에서 빠졌어도(상위 화면이 다시 그려지는 경우) 결과 처리는 반드시 이어간다.
