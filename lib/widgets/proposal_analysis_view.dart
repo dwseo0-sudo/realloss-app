@@ -130,6 +130,7 @@ class _ContractRow extends StatelessWidget {
       if (c['payYears'] != null) '${c['payYears']}년',
     ].join(' ');
     final expiry = c['expiry'] != null ? '${c['expiry']}만기' : '';
+    final expDate = c['expiryDate'] != null ? '만기일 ${c['expiryDate']}' : '';
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Row(
@@ -141,7 +142,7 @@ class _ContractRow extends StatelessWidget {
               children: [
                 Text('${c['insurer']}${c['product'] != null ? ' · ${c['product']}' : ''}',
                     style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, height: 1.35)),
-                Text([pay, expiry].where((e) => e.isNotEmpty).join(' / '),
+                Text([pay, expiry, expDate].where((e) => e.isNotEmpty).join(' / '),
                     style: const TextStyle(fontSize: 12, color: AppColors.muted)),
               ],
             ),
