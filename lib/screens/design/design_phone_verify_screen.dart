@@ -7,6 +7,7 @@ import '../../repositories/design_repository.dart';
 import '../../state/design_session.dart';
 import '../../widgets/app_widgets.dart';
 import '../../widgets/centered_body.dart';
+import '../../widgets/social_login_buttons.dart';
 import '../customer_info_screen.dart' show PhoneNumberFormatter;
 
 /// 휴대폰 인증(OTP). 성공하면 true를 돌려주고 세션에 토큰을 저장한다.
@@ -192,6 +193,23 @@ class _DesignPhoneVerifyScreenState
               const SizedBox(height: 12),
               Text(_error!,
                   style: const TextStyle(color: AppColors.danger, fontSize: 13)),
+            ],
+            if (!_sent) ...[
+              const SizedBox(height: 20),
+              // 카카오/네이버가 인증한 번호를 문자 인증과 같게 취급한다(로그인/가입은 하지 않는다).
+              SocialLoginButtons(
+                verifyOnly: true,
+                onLoggedIn: () {},
+                onPinRequired: (_) {},
+                onNeedPin: (phone, token) {
+                  // 통신사는 문자 인증에서만 쓰는 값이라 비워 둔다.
+                  ref.read(designSessionProvider.notifier).set(token, phone.replaceAll('-', ''), null);
+                  if (mounted) Navigator.pop(context, true);
+                },
+                onError: (m) {
+                  if (mounted) setState(() => _error = m);
+                },
+              ),
             ],
             const SizedBox(height: 24),
             FilledButton(

@@ -1,7 +1,7 @@
 name: realloss_claim_app
 description: 실손보험금 청구 자동화 앱 (보험사 선택 -> 고객정보 -> 청구종류 -> 서류첨부 -> 제출)
 publish_to: 'none'
-version: 0.1.9+11
+version: 0.1.11+13
 environment:
   sdk: '>=3.3.0 <4.0.0'
 

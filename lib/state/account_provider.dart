@@ -184,13 +184,13 @@ class AccountNotifier extends StateNotifier<AccountState> {
   /// - 처음 쓰는 번호: 휴대폰 인증을 마친 것과 같으므로 간편인증번호를 정해 [register] 로 가입
   /// - 간편인증번호 확인이 오래됨(서버 설정 기간 경과): 이 번호를 저장해 두고 간편인증번호 로그인으로 보낸다
   /// [resetPin]: '간편인증번호를 잊었어요' 화면에서 쓴다. 로그인하지 않고 항상 [SocialResult.needPin](본인 확인 토큰)만 돌려준다.
-  Future<SocialResult> socialLogin(String provider, String accessToken, {void Function(int daily)? onDaily, bool resetPin = false}) async {
-    return _applySocial(await _repo.socialLogin(provider, accessToken, resetPin: resetPin), onDaily);
+  Future<SocialResult> socialLogin(String provider, String accessToken, {void Function(int daily)? onDaily, bool resetPin = false, bool verifyOnly = false}) async {
+    return _applySocial(await _repo.socialLogin(provider, accessToken, resetPin: resetPin, verifyOnly: verifyOnly), onDaily);
   }
 
   /// 네이버 로그인(서버 방식): 브라우저 로그인을 마친 ticket 과 codeVerifier 로 로그인 결과를 받는다.
-  Future<SocialResult> naverLogin({required String ticket, required String verifier, void Function(int daily)? onDaily, bool resetPin = false}) async =>
-      _applySocial(await _repo.naverRedeem(ticket, verifier, resetPin: resetPin), onDaily);
+  Future<SocialResult> naverLogin({required String ticket, required String verifier, void Function(int daily)? onDaily, bool resetPin = false, bool verifyOnly = false}) async =>
+      _applySocial(await _repo.naverRedeem(ticket, verifier, resetPin: resetPin, verifyOnly: verifyOnly), onDaily);
 
   Future<SocialResult> _applySocial(Map<String, dynamic> r, void Function(int daily)? onDaily) async {
     final phone = r['phone'] as String?;
