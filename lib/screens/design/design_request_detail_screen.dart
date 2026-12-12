@@ -8,6 +8,7 @@ import '../../state/design_session.dart';
 import '../../widgets/app_widgets.dart';
 import '../../widgets/centered_body.dart';
 import '../../widgets/design_widgets.dart';
+import '../../widgets/proposal_analysis_view.dart';
 
 /// 의뢰 상세: 상태, 도착한 제안서 비교, 보험설계사 선택, 선택 후 연락처 확인, 의뢰 취소.
 class DesignRequestDetailScreen extends ConsumerStatefulWidget {
@@ -361,6 +362,8 @@ class _ProposalCard extends StatelessWidget {
                 style: const TextStyle(
                     fontSize: 13.5, height: 1.5, color: AppColors.inkSub)),
           ],
+          if (p['analysis'] is Map)
+            ProposalAnalysisView(analysis: Map<String, dynamic>.from(p['analysis'] as Map)),
           if (p['detail'] != null && '${p['detail']}'.isNotEmpty)
             ExpansionTile(
               tilePadding: EdgeInsets.zero,
