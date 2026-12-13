@@ -1,7 +1,9 @@
+import 'dart:async' show unawaited;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../core/ad_service.dart';
 import '../core/app_session.dart';
+import '../core/push_service.dart';
 import '../repositories/app_account_repository.dart';
 import '../repositories/design_repository.dart' show DesignApiException;
 
@@ -246,6 +248,7 @@ class AccountNotifier extends StateNotifier<AccountState> {
   }
 
   void logout({bool keepPhone = true}) {
+    unawaited(PushService.unregister()); // 토큰이 유효할 때(아래에서 지우기 전에) 이 기기의 푸시 등록을 서버에서 지운다.
     AppSession.token = null;
     state = AccountState(
       savedPhone: keepPhone ? state.savedPhone : null,

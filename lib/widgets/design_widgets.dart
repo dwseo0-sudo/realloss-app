@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/app_theme.dart';
 import '../core/platform_features.dart';
+import '../core/push_service.dart';
 import '../screens/account/account_gate_screen.dart';
 import '../screens/account/my_page_screen.dart';
 import '../state/account_provider.dart';
@@ -114,6 +115,7 @@ class DesignAccountMenu extends ConsumerWidget {
     );
     if (ok != true) return;
     final token = ref.read(designSessionProvider).token;
+    await PushService.unregister();
     if (token != null) await ref.read(designRepositoryProvider).logout(token);
     ref.read(designSessionProvider.notifier).clear();
     if (context.mounted) {

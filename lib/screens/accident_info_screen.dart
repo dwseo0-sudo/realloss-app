@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../core/app_theme.dart';
+import '../state/app_content_provider.dart';
 import '../models/accident_info.dart';
 import '../models/claim_draft.dart';
 import '../state/claim_form_notifier.dart';
@@ -117,7 +118,11 @@ class _AccidentInfoScreenState extends ConsumerState<AccidentInfoScreen> {
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            const ScreenHeading('어떤 진료를 받으셨나요?'),
+            ScreenHeading(
+              '어떤 진료를 받으셨나요?',
+              // 업무포털 컨텐츠 관리 > 앱 문구에서 고칠 수 있다. 비우면 안내 문구 없이 제목만 보인다.
+              subtitle: ref.watch(appContentProvider).t('accident.hint').trim().isEmpty ? null : ref.watch(appContentProvider).t('accident.hint'),
+            ),
             const SizedBox(height: 22),
             LabeledField(
               label: '청구종류',

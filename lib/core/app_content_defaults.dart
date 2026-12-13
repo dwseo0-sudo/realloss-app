@@ -13,6 +13,7 @@ const Map<String, String> kDefaultTexts = {
   'home.footer': "로그인 없이 이용 · 입력하신 정보는 청구 처리를 위해 안전하게 보관됩니다.",
   'design.entry.heading': "내게 맞는 보험, 설계사에게 제안받으세요",
   'design.entry.subtitle': "인적사항을 남기면 보험설계사가 보장 분석과 함께 제안서를 보내드려요.",
+  'accident.hint': "여러 병원을 다녀오셨어도 한꺼번에 올리시면 되요. 처음 방문하신 날짜를 사고/발병일에 입력해주세요. 약봉투의 영수증도 잊지 마시고 올려주세요.",
   'doc.heading': "서류 사진을 올려주세요",
   'doc.hint': "사진을 올리면 흐림 · 밝기 · 해상도를 바로 확인해 드려요",
   'doc.quality.intro': "아래 문제로 보험사가 서류를 알아보기 어려울 수 있어요.",

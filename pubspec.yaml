@@ -1,7 +1,7 @@
 name: realloss_claim_app
 description: 실손보험금 청구 자동화 앱 (보험사 선택 -> 고객정보 -> 청구종류 -> 서류첨부 -> 제출)
 publish_to: 'none'
-version: 0.1.14+16
+version: 0.1.15+17
 environment:
   sdk: '>=3.3.0 <4.0.0'
 
@@ -26,6 +26,8 @@ dependencies:
   url_launcher: ^6.3.0
   package_info_plus: ^10.2.2
   google_mobile_ads: ^9.2.0
+  firebase_core: ^4.0.0 # 푸시 알림(FCM)
+  firebase_messaging: ^16.0.0
   kakao_flutter_sdk_user: ^1.9.7
   flutter_web_auth_2: ^6.1.0
   crypto: ^3.0.3
